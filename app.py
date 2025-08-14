@@ -16,6 +16,16 @@ FLAG = "la-bandera-es{iluminado}"
 BOT_TOKEN = "7773740097:AAEkbXxAIGiXL10pZB9LGcypvs8AeRJqGO8"
 RUTA_IMAGEN = r"C:\Users\liber\Downloads\terraplanismo.png"
 
+RESPUESTAS_BOT = {
+    "bienvenido": "6F",
+    "iluminado": "3S",
+    "conquistar_el_plano": "8R",
+    "aleph": "10A",
+    "maquiavelo": "2E",
+    "esotérica": "4I",
+    "sqli_exitoso": "7O",
+}
+
 # /start → mensaje + imagen
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     mensaje = (
@@ -41,7 +51,9 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
 async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
     mensaje = update.message.text.strip().lower()
 
-    if mensaje == PASSWORD:
+    if mensaje in RESPUESTAS_BOT:
+        await update.message.reply_text(RESPUESTAS_BOT[mensaje])
+    elif mensaje == PASSWORD:
         await update.message.reply_text(f"✅ Contraseña correcta.\n{FLAG}")
     else:
         await update.message.reply_text("❌ Esa no es la palabra. Solo los despiertos la conocen.")
