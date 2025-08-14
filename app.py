@@ -17,13 +17,17 @@ BOT_TOKEN = "7773740097:AAEkbXxAIGiXL10pZB9LGcypvs8AeRJqGO8"
 RUTA_IMAGEN = r"C:\Users\liber\Downloads\terraplanismo.png"
 
 RESPUESTAS_BOT = {
-    "bienvenido": "6F",
-    "iluminado": "3S",
-    "conquistar_el_plano": "8R",
-    "aleph": "10A",
+    "hellfire": "1D",
     "maquiavelo": "2E",
+    "iluminado": "3S",
     "esotérica": "4I",
+    "alien": "5N",
+    "bienvenido": "6F",
     "sqli_exitoso": "7O",
+    "conquistar_el_plano": "8R",
+    "prim": "9M",
+    "aleph": "10A",
+    "rednex": "11N",
 }
 
 # /start → mensaje + imagen
