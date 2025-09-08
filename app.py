@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, make_response
+from flask import Flask, render_template, request, make_response, redirect, url_for
 from threading import Thread
 import re
 import asyncio
@@ -76,14 +76,30 @@ def index():
     iluminado = request.cookies.get('iluminado')
 
     if iluminado is None:
-        resp = make_response("<h2>Acceso no autorizado</h2><p>No estás iluminado aún.</p><p>Ingresar es como quitarle una galletita a un bebé terraglobo.</p>")
+        resp = make_response("<h2>Acceso no autorizado</h2><p>No estás iluminado aún.</p><p>Ingresar es como quitarle una galletita a un bebé terraglobo.</p><p><a href='/login'>Iniciar sesión</a></p>")
         resp.set_cookie('iluminado', 'False')
         return resp
 
     if iluminado != 'True':
-        return "<h2>Acceso no autorizado</h2><p>No estás iluminado aún.</p><p>Ingresar es como quitarle una galletita a un bebé terraglobo.</p>"
+        return "<h2>Acceso no autorizado</h2><p>No estás iluminado aún.</p><p>Ingresar es como quitarle una galletita a un bebé terraglobo.</p><p><a href='/login'>Iniciar sesión</a></p>"
 
     return render_template('index.html', notas=notas_terraplanistas)
+
+
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    if request.method == 'POST':
+        usuario = request.form.get('usuario')
+        contrasena = request.form.get('contrasena')
+
+        if usuario and contrasena:
+            resp = make_response(redirect(url_for('index')))
+            resp.set_cookie('iluminado', 'True')
+            return resp
+
+        return render_template('login.html', error='Datos faltantes')
+
+    return render_template('login.html')
 
 
 @app.route('/submit', methods=['POST'])
