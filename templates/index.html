@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Archivo Terraplanista{% endblock %}
+
+{% block content %}
+<h1>📜 Notas de Verdad Prohibida</h1>
+
+<div class="cards-container">
+    {% for slug, nota in notas.items() %}
+        <a href="{{ url_for('ver_nota', slug=slug) }}" class="card-link">
+            <div class="card">
+                <h3>{{ nota.titulo }}</h3>
+                {% if nota.autor %}
+                <p><em>por {{ nota.autor }}</em></p>
+                {% endif %}
+                {% if nota.imagen %}
+                <img src="{{ nota.imagen }}" alt="Imagen de la nota" class="card-imagen">
+                {% endif %}
+            </div>
+        </a>
+    {% endfor %}
+</div>
+
+<form action="/submit" method="post">
+    <input type="text" name="flag" placeholder="Ingresá tu búsqueda">
+    <input type="submit" value="Buscar">
+</form>
+
+<br><br>
+<form action="/cpanel">
+    <button type="submit">Panel de Control</button>
+</form>
+{% endblock %}

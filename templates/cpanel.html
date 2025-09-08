@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Panel de Control</title>
+    <script>
+        async function hashearYEnviar(event) {
+            event.preventDefault();
+            const usuario = document.querySelector('input[name="usuario"]').value;
+            const contrasena = document.querySelector('input[name="contrasena"]').value;
+
+            const encoder = new TextEncoder();
+            const data = encoder.encode(contrasena);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = '/cpanel';
+
+            const inputUser = document.createElement('input');
+            inputUser.type = 'hidden';
+            inputUser.name = 'usuario';
+            inputUser.value = usuario;
+
+            const inputHash = document.createElement('input');
+            inputHash.type = 'hidden';
+            inputHash.name = 'hash';
+            inputHash.value = hashHex;
+
+            form.appendChild(inputUser);
+            form.appendChild(inputHash);
+
+            document.body.appendChild(form);
+            form.submit();
+        }
+    </script>
+</head>
+<body>
+    <h2>Panel de Control</h2>
+    <form method="POST" action="/cpanel">
+        <label for="usuario">Usuario:</label><br>
+        <input type="text" name="usuario" required><br><br>
+
+        <label for="contrasena">Contraseña:</label><br>
+        <input type="password" name="contrasena" required><br><br>
+
+        <input type="submit" value="Ingresar">
+    </form>
+</body>
+</html>

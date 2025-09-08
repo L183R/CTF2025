@@ -1,0 +1,84 @@
+diff a/app.py b/app.py	(rejected hunks)
+@@ -1,69 +1,81 @@
+ from flask import Flask, render_template, request, make_response
+ from threading import Thread
+ import re
+ import asyncio
+ from telegram import Update
+ from telegram.ext import ApplicationBuilder, MessageHandler, ContextTypes, filters
+ import nest_asyncio
+ from telegram.ext import CommandHandler
+ nest_asyncio.apply()
+ from notas import notas_terraplanistas
+ 
+ # === FLASK APP ===
+ app = Flask(__name__)
+ PASSWORD = "textoplano"
+ FLAG = "la-bandera-es{iluminado}"
+ BOT_TOKEN = "7773740097:AAEkbXxAIGiXL10pZB9LGcypvs8AeRJqGO8"
+ RUTA_IMAGEN = r"C:\Users\liber\Downloads\terraplanismo.png"
+ 
++RESPUESTAS_BOT = {
++    "bienvenido": "6F",
++    "iluminado": "3S",
++    "conquistar_el_plano": "8R",
++    "aleph": "10A",
++    "maquiavelo": "2E",
++    "esotérica": "4I",
++    "sqli_exitoso": "7O",
++}
++
+ # /start → mensaje + imagen
+ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+     mensaje = (
+         "🌐 *Bienvenido al nodo de acceso restringido del Terraplanismo Supervivencialista\\.*\n\n"
+         "🧠 Creemos en la verdad más allá de los domos, las vacunas y las instituciones\\.\n"
+         "⚠️ Este canal es solo para operativos iniciados\\.\n"
+         "Si estás acá, es porque fuiste seleccionao\\.\n\n"
+         "🔐 Ingresá la *contraseña* para acceder\\.\n"
+         "_\\(La verdad está más allá de lo visible a los ojos\\.\\.\\.\\)_"
+     )
+ 
+     try:
+         with open(RUTA_IMAGEN, "rb") as imagen:
+             await update.message.reply_document(
+                 document=imagen,
+                 caption=mensaje,
+                 parse_mode="MarkdownV2"
+             )
+     except FileNotFoundError:
+         await update.message.reply_text("⚠️ No se encontró la imagen. Contactá al administrador, ñery.")
+ 
+ # Lógica del bot
+ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
+     mensaje = update.message.text.strip().lower()
+ 
+-    if mensaje == PASSWORD:
++    if mensaje in RESPUESTAS_BOT:
++        await update.message.reply_text(RESPUESTAS_BOT[mensaje])
++    elif mensaje == PASSWORD:
+         await update.message.reply_text(f"✅ Contraseña correcta.\n{FLAG}")
+     else:
+         await update.message.reply_text("❌ Esa no es la palabra. Solo los despiertos la conocen.")
+ 
+ async def correr_bot():
+     bot = ApplicationBuilder().token(BOT_TOKEN).build()
+     bot.add_handler(CommandHandler("start", start))  
+     bot.add_handler(MessageHandler(filters.TEXT & (~filters.COMMAND), handle_message))
+     print("📡 Bot activo. Esperando mensajes...")
+     await bot.run_polling()
+ 
+ from notas import notas_terraplanistas
+ 
+ @app.route('/')
+ def index():
+     iluminado = request.cookies.get('iluminado')
+ 
+     if iluminado is None:
+         resp = make_response("<h2>Acceso no autorizado</h2><p>No estás iluminado aún.</p><p>Ingresar es como quitarle una galletita a un bebé terraglobo.</p>")
+         resp.set_cookie('iluminado', 'False')
+         return resp
+ 
+     if iluminado != 'True':
+         return "<h2>Acceso no autorizado</h2><p>No estás iluminado aún.</p><p>Ingresar es como quitarle una galletita a un bebé terraglobo.</p>"
+ 
