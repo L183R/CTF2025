@@ -1,10 +1,9 @@
  (cd "$(git rev-parse --show-toplevel)" && git apply --3way <<'EOF' 
 diff --git a/static/sstyle.css b/static/sstyle.css
-index 98db8df859fedde61def2aae35739697787b0da0..f93ad749239c076168fb2b8834b5f4d7339dd1d3 100644
+index f93ad749239c076168fb2b8834b5f4d7339dd1d3..e9dc69e45022aed4a70f83fcc997211c903768e9 100644
 --- a/static/sstyle.css
 +++ b/static/sstyle.css
-@@ -56,26 +56,35 @@ html, body {
- .card {
+@@ -57,34 +57,35 @@ html, body {
      background-color: #222;
      border: 1px solid #0f0;
      padding: 1em;
@@ -29,39 +28,20 @@ index 98db8df859fedde61def2aae35739697787b0da0..f93ad749239c076168fb2b8834b5f4d7
      flex-wrap: wrap;
      gap: 1em;
      justify-content: center;
--}
-\ No newline at end of file
-+}
-+@keyframes verde-amarillo {
-+    0%, 100% { color: #0f0; }
-+    50% { color: #ff0; }
-+}
-+
-+.flag-alert {
-+    font-weight: bold;
-+    animation: verde-amarillo 1s infinite;
-+}
-diff --git a/templates/login.html b/templates/login.html
-index 2b5d157750ba09008120b6c42db00b1d12110c27..7918707dcdb2e942d9ede8e07d3abbb588975c5e 100644
---- a/templates/login.html
-+++ b/templates/login.html
-@@ -1,15 +1,16 @@
- {% extends 'base.html' %}
+ }
+-@keyframes verde-amarillo {
++@keyframes verde-amarillo-rojo {
+     0%, 100% { color: #0f0; }
+-    50% { color: #ff0; }
++    33% { color: #ff0; }
++    66% { color: #f00; }
+ }
  
- {% block title %}Ingresar{% endblock %}
- 
- {% block content %}
- <h2>Iniciar Sesión</h2>
- {% if error %}<p style="color:red;">{{ error }}</p>{% endif %}
- <form method="POST">
-+    {% if alert %}<p class="flag-alert">{{ alert }}</p>{% endif %}
-     <label for="usuario">Usuario:</label><br>
-     <input type="text" name="usuario" required><br><br>
-     <label for="contrasena">Contraseña:</label><br>
-     <input type="password" name="contrasena" required><br><br>
-     <input type="submit" value="Ingresar">
- </form>
- {% endblock %}
+ .flag-alert {
+     font-weight: bold;
+-    animation: verde-amarillo 1s infinite;
++    animation: verde-amarillo-rojo 0.5s infinite;
+ }
  
 EOF
 )

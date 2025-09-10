@@ -79,12 +79,13 @@ html, body {
     gap: 1em;
     justify-content: center;
 }
-@keyframes verde-amarillo {
+@keyframes verde-amarillo-rojo {
     0%, 100% { color: #0f0; }
-    50% { color: #ff0; }
+    33% { color: #ff0; }
+    66% { color: #f00; }
 }
 
 .flag-alert {
     font-weight: bold;
-    animation: verde-amarillo 1s infinite;
+    animation: verde-amarillo-rojo 0.5s infinite;
 }
