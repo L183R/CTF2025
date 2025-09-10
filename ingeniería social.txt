@@ -1,0 +1,5 @@
+La contraseña es una variante de "Tierra plana"
+
+No sabemos que letras son mayúsculas o minúsculas.
+Sabemos que la "t" puede ser "7", la "i" puede ser "1", la "e" puede ser "3", las "a" pueden ser "4"
+Sabemos que las palabras pueden estar separadas por " ", ".", "-", "/" o "_"
