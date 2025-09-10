@@ -84,7 +84,9 @@ def index():
     if iluminado != 'True':
         return "<h2>Acceso no autorizado</h2><p>No estás iluminado aún.</p><p>Ingresar es como quitarle una galletita a un bebé terraglobo.</p>"
 
-    return render_template('index.html', notas=notas_terraplanistas)
+    resp = make_response(render_template('index.html', notas=notas_terraplanistas))
+    resp.set_cookie('bandera', 'bienvenido')
+    return resp
 
 
 @app.route('/login', methods=['GET', 'POST'])
