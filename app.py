@@ -6,6 +6,7 @@ from telegram import Update
 from telegram.ext import ApplicationBuilder, MessageHandler, ContextTypes, filters
 import nest_asyncio
 from telegram.ext import CommandHandler
+from logins_flags import obtener_bandera
 nest_asyncio.apply()
 from notas import notas_terraplanistas
 
@@ -30,17 +31,7 @@ RESPUESTAS_BOT = {
     "rednex": "11N",
 }
 
-# Credenciales válidas del panel de acceso
-USERS = {
-    "Sofia.is.Punk": {
-        "password": "t1eRr4/Pl4nA",
-        "flag": "la-bandera-es{hellfire}",
-    },
-    "Flatfunkel": {
-        "password": "V3rd4d/0cult4",
-        "flag": "la-bandera-es{rednex}",
-    },
-}
+# Credenciales válidas administradas en logins_flags.py
 
 # /start → mensaje + imagen
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
@@ -76,12 +67,10 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 async def correr_bot():
     bot = ApplicationBuilder().token(BOT_TOKEN).build()
-    bot.add_handler(CommandHandler("start", start))  
+    bot.add_handler(CommandHandler("start", start))
     bot.add_handler(MessageHandler(filters.TEXT & (~filters.COMMAND), handle_message))
     print("📡 Bot activo. Esperando mensajes...")
     await bot.run_polling()
-
-from notas import notas_terraplanistas
 
 @app.route('/')
 def index():
@@ -104,9 +93,9 @@ def login():
         usuario = request.form.get('usuario', '')
         contrasena = request.form.get('contrasena', '')
 
-        datos = USERS.get(usuario)
-        if datos and contrasena == datos["password"]:
-            resp = make_response(render_template('login.html', alert=datos["flag"]))
+        bandera = obtener_bandera(usuario, contrasena)
+        if bandera:
+            resp = make_response(render_template('login.html', alert=bandera))
             resp.set_cookie('iluminado', 'True')
             return resp
 
