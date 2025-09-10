@@ -9,11 +9,11 @@ USERS = {
     },
     "Despertaerum": {
         "password": "305_278pragA",
-        "flag": "lla-bandera-es{mulder}",
+        "flag": "la-bandera-es{mulder}",
     },
     "M3phistos": {
         "password": "OPR-33",
-        "flag": "lla-bandera-es{prim}",
+        "flag": "la-bandera-es{prim}",
     },
 }
 
