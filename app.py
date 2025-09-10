@@ -30,6 +30,18 @@ RESPUESTAS_BOT = {
     "rednex": "11N",
 }
 
+# Credenciales válidas del panel de acceso
+USERS = {
+    "Sofia.is.Punk": {
+        "password": "t1eRr4/Pl4nA",
+        "flag": "la-bandera-es{hellfire}",
+    },
+    "Flatfunkel": {
+        "password": "V3rd4d/0cult4",
+        "flag": "la-bandera-es{rednex}",
+    },
+}
+
 # /start → mensaje + imagen
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     mensaje = (
@@ -89,15 +101,16 @@ def index():
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
-        usuario = request.form.get('usuario')
-        contrasena = request.form.get('contrasena')
+        usuario = request.form.get('usuario', '')
+        contrasena = request.form.get('contrasena', '')
 
-        if usuario and contrasena:
-            resp = make_response(redirect(url_for('index')))
+        datos = USERS.get(usuario)
+        if datos and contrasena == datos["password"]:
+            resp = make_response(render_template('login.html', alert=datos["flag"]))
             resp.set_cookie('iluminado', 'True')
             return resp
 
-        return render_template('login.html', error='Datos faltantes')
+        return render_template('login.html', error='Usuario o contraseña incorrectos')
 
     return render_template('login.html')
 
