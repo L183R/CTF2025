@@ -6,6 +6,7 @@
 <h2>Iniciar Sesión</h2>
 {% if error %}<p style="color:red;">{{ error }}</p>{% endif %}
 <form method="POST">
+    {% if alert %}<p class="flag-alert">{{ alert }}</p>{% endif %}
     <label for="usuario">Usuario:</label><br>
     <input type="text" name="usuario" required><br><br>
     <label for="contrasena">Contraseña:</label><br>

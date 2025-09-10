@@ -1,141 +1,67 @@
  (cd "$(git rev-parse --show-toplevel)" && git apply --3way <<'EOF' 
-diff --git a/app.py b/app.py
-index f11c3f4eb0c6d5deed863a6a72e1f34b356424ad..4ea69aea2e9261cc69fdb208e2e5455d06ce2125 100644
---- a/app.py
-+++ b/app.py
-@@ -8,50 +8,62 @@ import nest_asyncio
- from telegram.ext import CommandHandler
- nest_asyncio.apply()
- from notas import notas_terraplanistas
- 
- # === FLASK APP ===
- app = Flask(__name__)
- PASSWORD = "textoplano"
- FLAG = "la-bandera-es{iluminado}"
- BOT_TOKEN = "7773740097:AAEkbXxAIGiXL10pZB9LGcypvs8AeRJqGO8"
- RUTA_IMAGEN = r"C:\Users\liber\Downloads\terraplanismo.png"
- 
- RESPUESTAS_BOT = {
-     "hellfire": "1D",
-     "maquiavelo": "2E",
-     "iluminado": "3S",
-     "esotérica": "4I",
-     "alien": "5N",
-     "bienvenido": "6F",
-     "sqli_exitoso": "7O",
-     "conquistar_el_plano": "8R",
-     "prim": "9M",
-     "aleph": "10A",
-     "rednex": "11N",
+diff --git a/static/sstyle.css b/static/sstyle.css
+index 98db8df859fedde61def2aae35739697787b0da0..f93ad749239c076168fb2b8834b5f4d7339dd1d3 100644
+--- a/static/sstyle.css
++++ b/static/sstyle.css
+@@ -56,26 +56,35 @@ html, body {
+ .card {
+     background-color: #222;
+     border: 1px solid #0f0;
+     padding: 1em;
+     width: 220px;
+     text-align: center;
+     margin: 1em;
+     transition: 0.2s ease-in-out;
  }
  
-+# Credenciales válidas del panel de acceso
-+USERS = {
-+    "Sofia.is.Punk": {
-+        "password": "t1eRr4/Pl4nA",
-+        "flag": "la-bandera-es{hellfire}",
-+    },
-+    "Flatfunkel": {
-+        "password": "V3rd4d/0cult4",
-+        "flag": "la-bandera-es{rednex}",
-+    },
+ .card-imagen {
+     width: 100%;
+     aspect-ratio: 1 / 1;
+     object-fit: cover;
+     display: block;
+     margin-top: 0.5em;
+     border: 1px solid #0f0;
+     box-shadow: 0 0 8px #0f0;
+ }
+ 
+ .cards-container {
+     display: flex;
+     flex-wrap: wrap;
+     gap: 1em;
+     justify-content: center;
+-}
+\ No newline at end of file
++}
++@keyframes verde-amarillo {
++    0%, 100% { color: #0f0; }
++    50% { color: #ff0; }
 +}
 +
- # /start → mensaje + imagen
- async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-     mensaje = (
-         "🌐 *Bienvenido al nodo de acceso restringido del Terraplanismo Supervivencialista\\.*\n\n"
-         "🧠 Creemos en la verdad más allá de los domos, las vacunas y las instituciones\\.\n"
-         "⚠️ Este canal es solo para operativos iniciados\\.\n"
-         "Si estás acá, es porque fuiste seleccionao\\.\n\n"
-         "🔐 Ingresá la *contraseña* para acceder\\.\n"
-         "_\\(La verdad está más allá de lo visible a los ojos\\.\\.\\.\\)_"
-     )
++.flag-alert {
++    font-weight: bold;
++    animation: verde-amarillo 1s infinite;
++}
+diff --git a/templates/login.html b/templates/login.html
+index 2b5d157750ba09008120b6c42db00b1d12110c27..7918707dcdb2e942d9ede8e07d3abbb588975c5e 100644
+--- a/templates/login.html
++++ b/templates/login.html
+@@ -1,15 +1,16 @@
+ {% extends 'base.html' %}
  
-     try:
-         with open(RUTA_IMAGEN, "rb") as imagen:
-             await update.message.reply_document(
-                 document=imagen,
-                 caption=mensaje,
-                 parse_mode="MarkdownV2"
-             )
-     except FileNotFoundError:
-         await update.message.reply_text("⚠️ No se encontró la imagen. Contactá al administrador, ñery.")
+ {% block title %}Ingresar{% endblock %}
  
- # Lógica del bot
- async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
-     mensaje = update.message.text.strip().lower()
- 
-diff --git a/app.py b/app.py
-index f11c3f4eb0c6d5deed863a6a72e1f34b356424ad..4ea69aea2e9261cc69fdb208e2e5455d06ce2125 100644
---- a/app.py
-+++ b/app.py
-@@ -67,59 +79,60 @@ async def correr_bot():
-     bot.add_handler(CommandHandler("start", start))  
-     bot.add_handler(MessageHandler(filters.TEXT & (~filters.COMMAND), handle_message))
-     print("📡 Bot activo. Esperando mensajes...")
-     await bot.run_polling()
- 
- from notas import notas_terraplanistas
- 
- @app.route('/')
- def index():
-     iluminado = request.cookies.get('iluminado')
- 
-     if iluminado is None:
-         resp = make_response("<h2>Acceso no autorizado</h2><p>No estás iluminado aún.</p><p>Ingresar es como quitarle una galletita a un bebé terraglobo.</p><p><a href='/login'>Iniciar sesión</a></p>")
-         resp.set_cookie('iluminado', 'False')
-         return resp
- 
-     if iluminado != 'True':
-         return "<h2>Acceso no autorizado</h2><p>No estás iluminado aún.</p><p>Ingresar es como quitarle una galletita a un bebé terraglobo.</p><p><a href='/login'>Iniciar sesión</a></p>"
- 
-     return render_template('index.html', notas=notas_terraplanistas)
- 
- 
- @app.route('/login', methods=['GET', 'POST'])
- def login():
-     if request.method == 'POST':
--        usuario = request.form.get('usuario')
--        contrasena = request.form.get('contrasena')
-+        usuario = request.form.get('usuario', '')
-+        contrasena = request.form.get('contrasena', '')
- 
--        if usuario and contrasena:
--            resp = make_response(redirect(url_for('index')))
-+        datos = USERS.get(usuario)
-+        if datos and contrasena == datos["password"]:
-+            resp = make_response(render_template('login.html', alert=datos["flag"]))
-             resp.set_cookie('iluminado', 'True')
-             return resp
- 
--        return render_template('login.html', error='Datos faltantes')
-+        return render_template('login.html', error='Usuario o contraseña incorrectos')
- 
-     return render_template('login.html')
- 
- 
- @app.route('/submit', methods=['POST'])
- def submit():
-     flag = request.form.get('flag')
-     if flag == 'CTF{vamo_arriba_flask}':
-         return "✅ ¡Correcto, ñery!"
-     return "❌ Esa no es la flag, no seas gil."
- 
- @app.route('/nota/<slug>')
- def ver_nota(slug):
-     nota = notas_terraplanistas.get(slug)
-     if nota is None:
-         return "<h2>Nota no encontrada, ñery.</h2>", 404
-     return render_template('nota.html', **nota)
- 
- 
- @app.route('/cpanel', methods=['GET', 'POST'])
- def admin():
-     if request.method == 'POST':
-         usuario = request.form.get('usuario', '')
- 
-         patrones_sqli = [
+ {% block content %}
+ <h2>Iniciar Sesión</h2>
+ {% if error %}<p style="color:red;">{{ error }}</p>{% endif %}
+ <form method="POST">
++    {% if alert %}<p class="flag-alert">{{ alert }}</p>{% endif %}
+     <label for="usuario">Usuario:</label><br>
+     <input type="text" name="usuario" required><br><br>
+     <label for="contrasena">Contraseña:</label><br>
+     <input type="password" name="contrasena" required><br><br>
+     <input type="submit" value="Ingresar">
+ </form>
+ {% endblock %}
  
 EOF
 )
