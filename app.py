@@ -77,12 +77,12 @@ def index():
     iluminado = request.cookies.get('iluminado')
 
     if iluminado is None:
-        resp = make_response("<h2>Acceso no autorizado</h2><p>No estás iluminado aún.</p><p>Ingresar es como quitarle una galletita a un bebé terraglobo.</p><p><a href='/login'>Iniciar sesión</a></p>")
+        resp = make_response("<h2>Acceso no autorizado</h2><p>No estás iluminado aún.</p><p>Ingresar es como quitarle una galletita a un bebé terraglobo.</p>")
         resp.set_cookie('iluminado', 'False')
         return resp
 
     if iluminado != 'True':
-        return "<h2>Acceso no autorizado</h2><p>No estás iluminado aún.</p><p>Ingresar es como quitarle una galletita a un bebé terraglobo.</p><p><a href='/login'>Iniciar sesión</a></p>"
+        return "<h2>Acceso no autorizado</h2><p>No estás iluminado aún.</p><p>Ingresar es como quitarle una galletita a un bebé terraglobo.</p>"
 
     return render_template('index.html', notas=notas_terraplanistas)
 
