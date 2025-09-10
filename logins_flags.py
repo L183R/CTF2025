@@ -7,6 +7,14 @@ USERS = {
         "password": "V3rd4d/0cult4",
         "flag": "la-bandera-es{rednex}",
     },
+    "Despertaerum": {
+        "password": "305_278pragA",
+        "flag": "lla-bandera-es{mulder}",
+    },
+    "M3phistos": {
+        "password": "OPR-33",
+        "flag": "lla-bandera-es{prim}",
+    },
 }
 
 def obtener_bandera(usuario: str, contrasena: str) -> str | None:
