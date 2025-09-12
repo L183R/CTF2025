@@ -63,7 +63,6 @@
   </style>
 </head>
 <body>
-  <!-- Guardar como templates/cpanel.html -->
   <main class="card" role="main" aria-labelledby="titulo">
     <div class="brand">
       <div class="logo">CP</div>
@@ -73,7 +72,6 @@
       </div>
     </div>
 
-    <!-- Envío en texto plano, como pediste para el ejercicio (sin WebCrypto) -->
     <form id="login" method="POST" action="/cpanel" novalidate>
       <div class="field">
         <label for="usuario">Usuario</label>
@@ -104,7 +102,6 @@
   </main>
 
   <script>
-    // Único JS: alternar visibilidad de la contraseña. El envío es directo.
     const passInput = document.getElementById('contrasena');
     const toggleBtn = document.querySelector('.toggle-pass');
     toggleBtn.addEventListener('click', () => {
