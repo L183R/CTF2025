@@ -120,46 +120,62 @@ def ver_nota(slug):
         return "<h2>Nota no encontrada, ñery.</h2>", 404
     return render_template('nota.html', **nota)
 
+patrones_sqli = [
+    r"(?i)^' or 1=1 --$",
+    r"(?i)^' or '1'='1' --$",
+    r'(?i)^" or "1"="1" --$',
+    r"(?i)^admin' --$",
+    r"(?i)^admin\" --$",
+    r"(?i)^' or 1=1#$",
+    r"(?i)^' or '1'='1'#$",
+    r'(?i)^" or "1"="1"#$',
+    r"(?i)^' or 1=1;$",
+    r"(?i)^' or true --$",
+    r"(?i)^' or true;$",
+    r"(?i)^' or 'a'='a' --$",
+    r"(?i)^1=1 --$",
+    r"(?i)^1=1#$",
+    r"(?i)^' or 1=1--$",
+    r"(?i)^' or 1=1#$",
+    r"(?i)^' or 1=1;$",
+    r"(?i)^or 1=1 --$",
+    r"(?i)^or 1=1--$",
+    r"(?i)^or 1=1;$",
+    r"(?i)^or true --$",
+    r"(?i)^or true;$",
+    r"(?i)^or '1'='1' --$",
+    r"(?i)^or '1'='1'#$",
+    r"(?i)^'\s*or\s*'1'='1'\s*$",
+    r'(?i)^"\s*or\s*"1"="1"\s*$',
+    r"(?i)^'\s*or\s*1=1\s*$",
+    r"(?i)^or\s+1=1\s*$",
+    r"(?i)^'\s*or\s*'1'\s*=\s*'1'\s*$",
+    r'(?i)^"\s*or\s*"1"\s*=\s*"1"\s*$',
+    r"(?i)^'\s*or\s*1\s*=\s*1\s*$",
+    r"(?i)^or\s*1\s*=\s*1\s*$",
+]
 
 @app.route('/cpanel', methods=['GET', 'POST'])
-def admin():
+def admin():  # login
     if request.method == 'POST':
-        usuario = request.form.get('usuario', '')
-
-        patrones_sqli = [
-            r"(?i)^' or 1=1 --$",
-            r"(?i)^' or '1'='1' --$",
-            r'(?i)^" or "1"="1" --$',
-            r"(?i)^admin' --$",
-            r"(?i)^admin\" --$",
-            r"(?i)^' or 1=1#$",
-            r"(?i)^' or '1'='1'#$",
-            r'(?i)^" or "1"="1"#$',
-            r"(?i)^' or 1=1;$",
-            r"(?i)^' or true --$",
-            r"(?i)^' or true;$",
-            r"(?i)^' or 'a'='a' --$",
-            r"(?i)^1=1 --$",
-            r"(?i)^1=1#$",
-            r"(?i)^' or 1=1--$",
-            r"(?i)^' or 1=1#$",
-            r"(?i)^' or 1=1;$",
-            r"(?i)^or 1=1 --$",
-            r"(?i)^or 1=1--$",
-            r"(?i)^or 1=1;$",
-            r"(?i)^or true --$",
-            r"(?i)^or true;$",
-            r"(?i)^or '1'='1' --$",
-            r"(?i)^or '1'='1'#$",
-        ]
+        usuario = request.form.get('usuario', '').strip()
 
         for patron in patrones_sqli:
-            if re.match(patron.strip(), usuario.strip()):
-                return "<h2>Bienvenido admin</h2><p>la-bandera-es{sqli_exitoso}</p>"
+            if re.match(patron.strip(), usuario):
+                # SQLi detectada -> simulamos login exitoso
+                return redirect(url_for('admin_success'))
 
-        return "<p>Usuario o contraseña incorrectos.</p>" + render_template('cpanel.html')
+        # Credenciales inválidas -> volvemos al login con mensaje
+        return render_template('cpanel.html', mensaje="Usuario o contraseña incorrectos.")
 
+    # GET: mostrar login
     return render_template('cpanel.html')
+
+@app.route('/admin', methods=['GET'])
+def admin_success():
+    # Página fake de panel con la bandera
+    return render_template('admin.html', flag='la-bandera-es{sqli_exitoso}')
+
 
 app_secreta = Flask('app_secreta')
 

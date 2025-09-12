@@ -1,51 +1,117 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
-    <title>Panel de Control</title>
-    <script>
-        async function hashearYEnviar(event) {
-            event.preventDefault();
-            const usuario = document.querySelector('input[name="usuario"]').value;
-            const contrasena = document.querySelector('input[name="contrasena"]').value;
-
-            const encoder = new TextEncoder();
-            const data = encoder.encode(contrasena);
-            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-            const hashArray = Array.from(new Uint8Array(hashBuffer));
-            const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-
-            const form = document.createElement('form');
-            form.method = 'POST';
-            form.action = '/cpanel';
-
-            const inputUser = document.createElement('input');
-            inputUser.type = 'hidden';
-            inputUser.name = 'usuario';
-            inputUser.value = usuario;
-
-            const inputHash = document.createElement('input');
-            inputHash.type = 'hidden';
-            inputHash.name = 'hash';
-            inputHash.value = hashHex;
-
-            form.appendChild(inputUser);
-            form.appendChild(inputHash);
-
-            document.body.appendChild(form);
-            form.submit();
-        }
-    </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Panel de Control · Acceso</title>
+  <style>
+    :root {
+      --bg: #0f172a; /* slate-900 */
+      --card: #0b1220; /* custom */
+      --text: #e2e8f0; /* slate-200 */
+      --muted: #94a3b8; /* slate-400 */
+      --accent: #22c55e; /* green-500 */
+      --danger: #ef4444; /* red-500 */
+      --border: #1f2937; /* slate-800 */
+    }
+    * { box-sizing: border-box }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(180deg, #0b1220, #0f172a);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Inter, Arial, sans-serif;
+    }
+    .card {
+      width: 100%;
+      max-width: 380px;
+      background: rgba(16, 24, 40, .85);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0,0,0,.25);
+    }
+    .card h1 { margin: 0 0 8px; font-size: 1.4rem }
+    .card p { margin: 0 0 16px; color: var(--muted); font-size: .95rem }
+    .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 16px }
+    .brand .logo {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: #0ea5e9; display: grid; place-items: center; font-weight: 700; color: white
+    }
+    .field { margin-bottom: 12px }
+    label { display: block; margin-bottom: 6px; color: var(--muted); font-size: .9rem }
+    input[type=text], input[type=password] {
+      width: 100%; padding: 12px 12px; background: #0b1220; border: 1px solid var(--border);
+      border-radius: 10px; color: var(--text); outline: none
+    }
+    input::placeholder { color: #64748b }
+    input:focus { border-color: #334155 }
+    .input-wrap { position: relative }
+    .toggle-pass { position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      background: transparent; border: none; cursor: pointer; color: var(--muted); font-size: 1rem }
+    .row { display: flex; align-items: center; gap: 8px }
+    .actions { margin-top: 14px; display: flex; gap: 10px; align-items: center; justify-content: space-between }
+    button, input[type=submit] {
+      appearance: none; border: none; background: var(--accent); color: #052e16;
+      font-weight: 600; padding: 12px 14px; border-radius: 10px; cursor: pointer
+    }
+    button.secondary { background: transparent; color: var(--muted); border: 1px solid var(--border) }
+    .status { margin-top: 12px; min-height: 20px; color: var(--muted); font-size: .85rem }
+    .status.error { color: var(--danger) }
+  </style>
 </head>
 <body>
-    <h2>Panel de Control</h2>
-    <form method="POST" action="/cpanel">
-        <label for="usuario">Usuario:</label><br>
-        <input type="text" name="usuario" required><br><br>
+  <!-- Guardar como templates/cpanel.html -->
+  <main class="card" role="main" aria-labelledby="titulo">
+    <div class="brand">
+      <div class="logo">CP</div>
+      <div>
+        <h1 id="titulo">Panel de Control</h1>
+        <p>Ingresá con tu usuario y contraseña.</p>
+      </div>
+    </div>
 
-        <label for="contrasena">Contraseña:</label><br>
-        <input type="password" name="contrasena" required><br><br>
+    <!-- Envío en texto plano, como pediste para el ejercicio (sin WebCrypto) -->
+    <form id="login" method="POST" action="/cpanel" novalidate>
+      <div class="field">
+        <label for="usuario">Usuario</label>
+        <input id="usuario" name="usuario" type="text" autocomplete="username" required placeholder="tu.usuario" />
+      </div>
 
-        <input type="submit" value="Ingresar">
+      <div class="field">
+        <label for="contrasena">Contraseña</label>
+        <div class="input-wrap">
+          <input id="contrasena" name="contrasena" type="password" autocomplete="current-password" required placeholder="••••••••" />
+          <button type="button" class="toggle-pass" aria-label="Mostrar u ocultar contraseña">👁</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <label class="row" style="font-size:.85rem">
+          <input type="checkbox" id="keep" name="keep" value="1" />
+          Mantener sesión
+        </label>
+        <input id="submitBtn" type="submit" value="Ingresar" />
+      </div>
+
+      {% if mensaje %}
+      <div class="status error" role="alert">{{ mensaje }}</div>
+      {% endif %}
+      <div class="status" id="status" aria-live="polite"></div>
     </form>
+  </main>
+
+  <script>
+    // Único JS: alternar visibilidad de la contraseña. El envío es directo.
+    const passInput = document.getElementById('contrasena');
+    const toggleBtn = document.querySelector('.toggle-pass');
+    toggleBtn.addEventListener('click', () => {
+      const isPwd = passInput.type === 'password';
+      passInput.type = isPwd ? 'text' : 'password';
+      toggleBtn.textContent = isPwd ? '🙈' : '👁';
+    });
+  </script>
 </body>
 </html>
