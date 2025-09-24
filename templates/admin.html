@@ -1,25 +1,24 @@
+<!-- templates/admin.html -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Panel de Control · Admin</title>
+  <title>Panel — Ingreso Exitoso</title>
   <style>
-    body{margin:0;min-height:100vh;display:grid;place-items:center;
-      background:linear-gradient(180deg,#0b1220,#0f172a);color:#e2e8f0;
-      font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Inter,Arial,sans-serif}
-    .card{max-width:720px;width:100%;background:rgba(16,24,40,.85);border:1px solid #1f2937;
-      border-radius:16px;padding:24px;box-shadow:0 20px 40px rgba(0,0,0,.25)}
-    h1{margin:0 0 8px} p{margin:8px 0}
-    .flag{margin-top:12px;padding:12px;border-radius:10px;background:#052e16;color:#bbf7d0}
+    body { margin:0; font-family: system-ui, Segoe UI, Roboto, Arial;
+           background:#0f172a; color:#e2e8f0; display:grid; place-items:center; min-height:100vh; }
+    .card { background:#0b1220; border:1px solid #1f2937; border-radius:16px; padding:24px; max-width:520px; }
+    h1 { margin:0 0 8px; font-size:1.4rem }
+    .flag { margin-top:10px; padding:12px; border-radius:10px; background:#052e16; color:#22c55e; font-weight:700 }
+    a { color:#93c5fd; text-decoration:none }
   </style>
 </head>
 <body>
   <main class="card">
-    <h1>Bienvenido, admin</h1>
-    <p>Acceso concedido (simulado).</p>
-    <div class="flag"><strong>{{ flag }}</strong></div>
-    <p style="margin-top:16px"><a href="/cpanel" style="color:#93c5fd">← Volver al login</a></p>
+    <h1>Ingreso simulado ✅</h1>
+    <p>Bienvenido al panel de control. Este acceso fue concedido por detección de SQLi.</p>
+    <div class="flag">{{ flag }}</div>
+    <p style="margin-top:14px"><a href="/cpanel">Volver</a></p>
   </main>
 </body>
 </html>
