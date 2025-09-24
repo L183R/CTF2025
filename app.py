@@ -141,7 +141,7 @@ def admin():  # login
     # GET: mostrar login
     return render_template('cpanel.html')
 
-@app.route('/admin', methods=['GET'])
+@app.route('/admx4', methods=['GET'])
 def admin_success():
     # Página fake de panel con la bandera
     return render_template('admin.html', flag='la-bandera-es{sqli_exitoso}')
