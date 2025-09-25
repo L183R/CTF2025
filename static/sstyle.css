@@ -96,21 +96,33 @@ html, body {
 }
 
 .nota-contenido {
-    background-color: #111;
+    position: relative;
+    background-color: rgba(17, 17, 17, 0.9);
     border: 1px solid #0f0;
     padding: 2em;
     box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+    overflow: hidden;
 }
 
-.banner {
-    width: 100%;
-    min-height: 320px;
+.nota-contenido.nota-con-fondo {
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    border: 1px solid #0f0;
-    box-shadow: 0 0 25px rgba(0, 255, 0, 0.4);
-    margin-bottom: 2em;
+    background-blend-mode: multiply;
+}
+
+.nota-contenido.nota-con-fondo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(17, 17, 17, 0.55);
+    backdrop-filter: blur(2px);
+    z-index: 0;
+}
+
+.nota-contenido > * {
+    position: relative;
+    z-index: 1;
 }
 
 .nota-imagen {
