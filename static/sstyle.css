@@ -105,17 +105,18 @@ html, body {
 }
 
 .nota-contenido.nota-con-fondo {
+    background-color: rgba(17, 17, 17, 0.45);
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    background-blend-mode: multiply;
+    background-blend-mode: normal;
 }
 
 .nota-contenido.nota-con-fondo::before {
     content: "";
     position: absolute;
     inset: 0;
-    background: rgba(17, 17, 17, 0.55);
+    background: rgba(17, 17, 17, 0.35);
     backdrop-filter: blur(2px);
     z-index: 0;
 }
