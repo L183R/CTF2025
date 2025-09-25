@@ -3,6 +3,12 @@
 {% block title %}{{ titulo }}{% endblock %}
 
 {% block content %}
+{% if fondo %}
+    {% set fondo_url = fondo %}
+    {% if not fondo.startswith('/') and not fondo.startswith('http') %}
+        {% set fondo_url = url_for('static', filename=fondo.lstrip('/')) %}
+    {% endif %}
+{% endif %}
 <article class="nota-articulo">
 
     <div class="nota-contenido{% if fondo %} nota-con-fondo{% endif %}"
