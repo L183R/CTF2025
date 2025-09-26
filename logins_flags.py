@@ -8,7 +8,7 @@ USERS = {
         "flag": "la-bandera-es{rednex}",
     },
     "Despertaerum": {
-        "password": "305_278pragA",
+        "password": "305+278pragA",
         "flag": "la-bandera-es{mulder}",
     },
     "M3phistos": {

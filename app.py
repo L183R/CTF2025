@@ -105,6 +105,9 @@ def login():
 
     return render_template('login.html')
 
+@app.route('/p4s5w0rd')
+def password_vault():
+    return render_template('p4s5w0rd.html')
 
 @app.route('/submit', methods=['POST'])
 def submit():
