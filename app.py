@@ -124,8 +124,16 @@ def ver_nota(slug):
     return render_template('nota.html', **nota)
 
 patrones_sqli = [
-    r"(?i)^\s*['\"]?\s*or\s*['\"]?1['\"]?\s*=\s*['\"]?1['\"]?\s*(?:--|#)?\s*$",
-    r"(?i)^\s*admin['\"]?\s*(?:--|#)?\s*$",
+    # OR 1=1 (con o sin comillas alrededor de 1, con posible comentario)
+    re.compile(r"(?ix)^\s*['\"]?\s*or\s+['\"]?1['\"]?\s*=\s*['\"]?1['\"]?\s*(?:--|#)?\s*$"),
+
+    # admin seguido por comilla (ej: admin' , admin" ) y/o contenido de payload y posible comentario
+    # Esto exige al menos una comilla después de admin para considerarlo inyección.
+    re.compile(r"(?ix)^\s*admin\s*['\"].*(?:--|#)?\s*$"),
+
+    # alternativa: admin seguido por un OR / = / comentario sin comilla
+    re.compile(r"(?ix)^\s*admin\s+or\b.*"),
+    re.compile(r"(?ix)^\s*admin\s*=\s*.*"),
 ]
 
 @app.route('/cpanel', methods=['GET', 'POST'])
