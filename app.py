@@ -129,7 +129,7 @@ patrones_sqli = [
 
     # admin seguido por comilla (ej: admin' , admin" ) y/o contenido de payload y posible comentario
     # Esto exige al menos una comilla después de admin para considerarlo inyección.
-    re.compile(r"(?ix)^\s*admin\s*['\"].*(?:--|#)?\s*$"),
+    re.compile(r"(?ix)^\s*admin\s*['\"].*(?:--|\#)?\s*$"),
 
     # alternativa: admin seguido por un OR / = / comentario sin comilla
     re.compile(r"(?ix)^\s*admin\s+or\b.*"),
