@@ -125,7 +125,7 @@ def ver_nota(slug):
 
 patrones_sqli = [
     # OR 1=1 (con o sin comillas alrededor de 1, con posible comentario)
-    re.compile(r"(?ix)^\s*['\"]?\s*or\s+['\"]?1['\"]?\s*=\s*['\"]?1['\"]?\s*(?:--|#)?\s*$"),
+    re.compile(r"(?ix)^\s*['\"]?\s*or\s+['\"]?1['\"]?\s*=\s*['\"]?1['\"]?\s*(?:--|\#)?\s*$"),
 
     # admin seguido por comilla (ej: admin' , admin" ) y/o contenido de payload y posible comentario
     # Esto exige al menos una comilla después de admin para considerarlo inyección.
@@ -142,7 +142,7 @@ def admin():  # login
         usuario = request.form.get('usuario', '').strip()
 
         for patron in patrones_sqli:
-            if re.match(patron.strip(), usuario):
+            if patron.match(usuario):
                 # SQLi detectada -> simulamos login exitoso
                 return redirect(url_for('admin_success'))
 
