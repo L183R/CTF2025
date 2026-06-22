@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request, make_response, redirect, url_for
 from threading import Thread
+import os
 import re
 import asyncio
 from telegram import Update
@@ -14,7 +15,7 @@ from notas import notas_terraplanistas
 app = Flask(__name__)
 PASSWORD = "textoplano"
 FLAG = "la-bandera-es{iluminado}"
-BOT_TOKEN = "7773740097:AAEkbXxAIGiXL10pZB9LGcypvs8AeRJqGO8"
+BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN")
 RUTA_IMAGEN = r"C:\Users\liber\Downloads\terraplanismo.png"
 
 RESPUESTAS_BOT = {
@@ -66,6 +67,9 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await update.message.reply_text("❌ Esa no es la palabra. Solo los despiertos la conocen.")
 
 async def correr_bot():
+    if not BOT_TOKEN:
+        raise RuntimeError("Falta configurar la variable de entorno TELEGRAM_BOT_TOKEN")
+
     bot = ApplicationBuilder().token(BOT_TOKEN).build()
     bot.add_handler(CommandHandler("start", start))
     bot.add_handler(MessageHandler(filters.TEXT & (~filters.COMMAND), handle_message))

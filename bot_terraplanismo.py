@@ -1,10 +1,11 @@
 # bot_terraplanismo.py
+import os
 from pathlib import Path
 from telegram import Update
 from telegram.ext import Application, CommandHandler, MessageHandler, ContextTypes, filters
 
 # === CONFIGURACIÓN BÁSICA ===
-BOT_TOKEN = "7773740097:AAEkbXxAIGiXL10pZB9LGcypvs8AeRJqGO8"  # sugerencia: pasarlo a variable de entorno
+BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN")
 IMAGE_FILENAME = "terraplanismo.png"  # debe estar en el mismo directorio del script
 
 PASSWORD = "textoplano"
@@ -59,6 +60,9 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
 
 # === MAIN ===
 def main() -> None:
+    if not BOT_TOKEN:
+        raise RuntimeError("Falta configurar la variable de entorno TELEGRAM_BOT_TOKEN")
+
     app = Application.builder().token(BOT_TOKEN).build()
     app.add_handler(CommandHandler("start", start))
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_message))
